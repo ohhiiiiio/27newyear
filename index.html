@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 양의 해 연하장</title>
+<title>2027새해복많이받으세요♪(´ε｀*)</title><meta property='og:title' content='2027새해복많이받으세요♪(´ε｀*)'>
 <meta name="robots" content="noindex">
 <style>
 @font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(NanumSquareR.woff) format("woff")}
@@ -127,7 +127,7 @@ let busy=0;sheet.onsubmit=async e=>{e.preventDefault();const t=$('nk').value.tri
  catch{const x=sheet.querySelector('.er');if(x)x.textContent='연결이 안 돼요. 잠시 후 다시 눌러 주세요.'}busy=0};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const list=()=>$('list').innerHTML=rows.length?`<ol>${rows.map(x=>`<li${x.me?' class="me"':''}><b>${+x.r}</b><span>${esc(x.t)}</span>${x.me?`<svg viewBox="${V.s1}" aria-label="나"><use href="#s1"/></svg>`:''}<i>${+x.n}마리</i></li>`).join('')}</ol>`:'<p class="no">아직 기록이 없어요.</p>';
-const pull=async()=>{try{rows=await api('score_list',{p_who:who});list()}catch{if(!rows.length)$('list').innerHTML='<p class="no">순위를 불러오지 못했어요.</p>'}};
+const pull=async()=>{try{rows=await api('score_list',{p_who:who});if(saved&&!rows.some(x=>x.me)){saved=0;set('saved',0)}list()}catch{if(!rows.length)$('list').innerHTML='<p class="no">순위를 불러오지 못했어요.</p>'}};
 const hop=()=>{if(st==='run'){want=.13}else if(st!=='ask'&&performance.now()-over>550)begin()};
 /* 310에서 시작해 점점 빨라짐 */
 const pace=()=>310+400*(1-Math.exp(-n/55));
