@@ -3,9 +3,9 @@
 <title>(๑′ᴗ‵๑)새해복많이받으세요(´∀`)</title><meta property='og:title' content='(๑′ᴗ‵๑)새해복많이받으세요(´∀`)'>
 <meta name="robots" content="noindex">
 <style>
-@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(NanumSquareR.woff) format("woff")}
-@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(NanumSquareB.woff) format("woff")}
-@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(NanumSquareEB.woff) format("woff")}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(NanumSquareR.woff) format("woff");unicode-range:U+0-5B,U+5D-25BE,U+25C0-10FFFF}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(NanumSquareB.woff) format("woff");unicode-range:U+0-5B,U+5D-25BE,U+25C0-10FFFF}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(NanumSquareEB.woff) format("woff");unicode-range:U+0-5B,U+5D-25BE,U+25C0-10FFFF}
 :root{color-scheme:light;--r:#e43614}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -115,14 +115,14 @@ const cnt=()=>{$('cnt').textContent=`양 ${n}마리`;$('best').textContent=best?
 const draw=()=>{const air=y>0,b=st==='run'&&!air&&!still?Math.abs(Math.sin(t*11))*4*z:0,r=air?Math.max(-14,Math.min(12,-vy/(z*32))):st==='run'&&!still?Math.sin(t*11)*2.5:0;
  hero.style.transform=`translate(${x0}px,${G-hh-y-b+3*z}px) rotate(${r}deg)`;$('gr').style.transform=`translateX(${-(off%640)}px)`;
  for(const h of hs)h.e.style.transform=`translate(${h.x}px,${G-h.h+4*z}px)`};
-const begin=()=>{hs.forEach(h=>h.e.remove());hs=[];n=0;y=vy=t=0;next=.9;made=0;kind=1;pair=false;st='run';over=0;$('msg').textContent='';sc.classList.add('on');$('pen').querySelectorAll('span').forEach(e=>e.remove());cnt()};
-const again='누르면 다시 시작해요.',sheet=$('sheet');
+const begin=()=>{hs.forEach(h=>h.e.remove());hs=[];n=0;y=vy=t=wish=0;next=.9;made=0;kind=1;pair=false;st='run';over=0;$('msg').textContent='';sc.classList.add('on');$('pen').querySelectorAll('span').forEach(e=>e.remove());cnt()};
+const again='누르면 다시 시작해요',oops='걸렸어요｡₍°´◠`°₎｡',sheet=$('sheet');
 const shut=m=>{sheet.hidden=true;sheet.innerHTML='';st='hit';over=0;$('msg').textContent=m};
-const end=()=>{st='hit';over=performance.now();sc.classList.remove('on'); if(n>saved){st='ask';$('msg').textContent='';setTimeout(ask,450)}else $('msg').textContent=(n?`${n}마리에서 걸렸어요.`:'걸렸어요.')+'\n'+again};
+const end=()=>{st='hit';over=performance.now();sc.classList.remove('on'); if(n>saved){st='ask';$('msg').textContent='';setTimeout(ask,450)}else $('msg').textContent=oops+'\n'+again};
 /* 급하게 누르던 손가락에 잘못 눌리지 않게 조금 뒤에 나타남 */
-const ask=()=>{if(st!=='ask')return;sheet.innerHTML=`<p>${n>=best?`최고 기록이에요. 양 ${n}마리.`:`양 ${n}마리에서 걸렸어요.`}\n기록을 남길까요?</p><div class="two"><button type="button" class="go" data-a="y">남기기</button><button type="button" class="go line" data-a="n">안 남기기</button></div>`;sheet.hidden=false};
+const ask=()=>{if(st!=='ask')return;sheet.innerHTML=`<p>${n>=best?`최고 기록이에요. 양 ${n}마리.`:oops}\n기록을 남길까요?</p><div class="two"><button type="button" class="go" data-a="y">남기기</button><button type="button" class="go line" data-a="n">안 남기기</button></div>`;sheet.hidden=false};
 const form=()=>{sheet.innerHTML=`<p>양 ${n}마리</p><form autocomplete="off"><input id="nk" maxlength="10" placeholder="닉네임" aria-label="닉네임"><button class="go">등록</button></form><p class="er" role="status"></p>`;const k=$('nk');k.value=get('name')||'';k.focus({preventScroll:true})};
-sheet.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='y')form();else if(a==='n')shut(again)};
+sheet.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='y')form();else if(a==='n')shut(oops+'\n'+again)};
 let busy=0;sheet.onsubmit=async e=>{e.preventDefault();const t=$('nk').value.trim(),er=sheet.querySelector('.er');if(busy)return;if(!t){er.textContent='닉네임을 적어 주세요.';return}busy=1;er.textContent='';
  try{if(DEMO){rows=rows.filter(x=>!x.me);rows.push({t,n,me:true});rows.sort((a,b)=>b.n-a.n);rows.forEach((x,i)=>x.r=i&&rows[i-1].n===x.n?rows[i-1].r:i+1)}else await api('score_add',{p_who:who,p_name:t,p_n:n});
   set('name',t);saved=n;set('saved',n);document.activeElement?.blur();shut(again);if(DEMO)list();else await pull();($('list').querySelector('.me')||$('rank')).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}
@@ -135,6 +135,8 @@ const hop=()=>{if(st==='run'){want=.13}else if(st!=='ask'&&performance.now()-ove
 const pace=()=>(310+400*(1-Math.exp(-n/55)))*Math.min(1,.88+.12*n/27);
 /* 울타리 간격: 바짝 / 보통 / 한참 중에서 고르고, 같은 종류가 연달아 나오지 않게. 처음 몇 개는 여유 있게 */
 let made=0,kind=1,pair=false;
+/* 달리는 동안 15초마다 바뀌는 얼굴. 27마리 인사가 나오는 동안은 쉼 */
+let wish=0;const FACE=['\\( ᐙ )/','ᐠ( ᐕ )ᐟ'];
 const gap=()=>{const u=Math.random();if(++made<4)return 1.15+u*.5;const q=[0,1,2].filter(k=>k!==kind);kind=q[Math.random()*2|0];const f=.8+.2*Math.exp(-n/40);return kind===0?(n<27?.95:.78)+u*.14:kind===1?(1.1+u*.4)*f:(1.9+u*.7)*f};
 const hurdle=dx=>{const e=document.createElement('span'),s=(.92+Math.random()*.2)*z,h={w:47*s,h:43.6*s,x:W+10+dx,e};e.className='hur';e.style.cssText=`width:${h.w}px;height:${h.h}px`;e.innerHTML='<svg width="100%" height="100%" viewBox="242.4 -1 47 43.6"><use href="#fence"/></svg>';sc.append(e);hs.push(h)};
 const step=d=>{t+=d;const v=pace()*z,g=2050*z;off+=v*d;
@@ -143,8 +145,9 @@ const step=d=>{t+=d;const v=pace()*z,g=2050*z;off+=v*d;
  next-=d;
  if(next<=0){const two=n>=27&&!pair&&Math.random()<.25;hurdle(0);if(two)hurdle((48+Math.random()*12)*z);pair=two;next=gap()}
  const a=x0+hw*.34,b=x0+hw*.7;
- for(const h of hs){h.x-=v*d;if(!h.ok&&h.x+h.w*.8<a){h.ok=1;put(n,1);n++;if(n>best){best=n;set('top',n)}cnt();if(n===27){$('msg').textContent='새해 복 많이 받으세요\nヾ(*´∀｀*)ﾉ';setTimeout(()=>{if(st==='run')$('msg').textContent=''},2600)}}
+ for(const h of hs){h.x-=v*d;if(!h.ok&&h.x+h.w*.8<a){h.ok=1;put(n,1);n++;if(n>best){best=n;set('top',n)}cnt();if(n===27){$('msg').textContent='새해 복 많이 받으세요\nヾ(*´∀｀*)ﾉ';wish=t+2.6}}
   else if(!h.ok&&h.x+h.w*.2<b&&h.x+h.w*.8>a&&y<h.h*.5)end();if(st!=='run')break}
+ if(st==='run'&&t>=wish){const f=FACE[(t/15|0)%2];if($('msg').textContent!==f)$('msg').textContent=f}
  hs=hs.filter(h=>h.x>-h.w-20||(h.e.remove(),false))};
 const loop=now=>{const d=Math.min(.033,(now-last)/1000||0);last=now;if(st==='run'){step(d/2);if(st==='run')step(d/2)}
  if(st!=='idle')draw();requestAnimationFrame(loop)};
@@ -154,7 +157,7 @@ sc.addEventListener('click',e=>{if(!down&&e.detail)hop();down=0});
 addEventListener('keydown',e=>{if(e.code!=='Space'&&e.code!=='ArrowUp'&&!(e.code==='Enter'&&document.activeElement===sc))return;const r=sc.getBoundingClientRect();if(st!=='run'&&(document.activeElement!==sc||e.code==='ArrowUp'))return;if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();if(!e.repeat)hop()});
 sc.addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});sc.addEventListener('contextmenu',e=>e.preventDefault());
 let rw=0;const fitw=()=>{if(innerWidth!==rw){rw=innerWidth;if(st==='run'||st==='hit'){st='idle';hs.forEach(h=>h.e.remove());hs=[];n=0;y=0;sc.classList.remove('on');hint();cnt()}size()}};
-const hint=()=>$('msg').textContent='누르면 양이 뛰어요.\n울타리를 넘을 때마다 한 마리씩 모여요.';
+const hint=()=>$('msg').textContent='눌러보세요!\n울타리를 넘을 때마다 양이 모여요~(⁰▿⁰)~';
 {pull();setInterval(()=>document.hidden||st==='run'||pull(),30000)}
 /* 영상은 무조건 저절로 움직이게: 자동재생이 막히거나 멈춰 있으면 움직이는 그림(sheep.webp)으로 바꿈 */
 const mv=$('mv');let sw=0,pt=-1,idle=0;
