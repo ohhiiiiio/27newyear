@@ -131,17 +131,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const list=()=>$('list').innerHTML=rows.length?`<ol>${rows.map(x=>`<li${x.me?' class="me"':''}><b>${+x.r}</b><span>${esc(x.t)}</span>${x.me?`<svg viewBox="${V.s1}" aria-label="나"><use href="#s1"/></svg>`:''}<i>${+x.n}마리</i></li>`).join('')}</ol>`:'<p class="no">아직 기록이 없어요.</p>';
 const pull=async()=>{try{rows=await api('score_list',{p_who:who});const me=rows.find(x=>x.me);if(saved&&!me){saved=best=0;set('saved',0);set('top',0)}if(me&&+me.n>best){best=+me.n;set('top',best)}if(st!=='run')cnt();list()}catch{if(!rows.length)$('list').innerHTML='<p class="no">순위를 불러오지 못했어요.</p>'}};
 const hop=()=>{if(st==='run'){want=.13}else if(st!=='ask'&&performance.now()-over>550)begin()};
-/* 310에서 시작해 점점 빨라짐 */
-const pace=()=>310+400*(1-Math.exp(-n/55));
+/* 점점 빨라짐. 27마리 전까지는 살짝 느리게 시작해 27에서 원래 속도로 이어짐 */
+const pace=()=>(310+400*(1-Math.exp(-n/55)))*Math.min(1,.88+.12*n/27);
 /* 울타리 간격: 바짝 / 보통 / 한참 중에서 고르고, 같은 종류가 연달아 나오지 않게. 처음 몇 개는 여유 있게 */
 let made=0,kind=1,pair=false;
-const gap=()=>{const u=Math.random();if(++made<4)return 1.15+u*.5;const q=[0,1,2].filter(k=>k!==kind);kind=q[Math.random()*2|0];const f=.8+.2*Math.exp(-n/40);return kind===0?.78+u*.14:kind===1?(1.1+u*.4)*f:(1.9+u*.7)*f};
+const gap=()=>{const u=Math.random();if(++made<4)return 1.15+u*.5;const q=[0,1,2].filter(k=>k!==kind);kind=q[Math.random()*2|0];const f=.8+.2*Math.exp(-n/40);return kind===0?(n<27?.95:.78)+u*.14:kind===1?(1.1+u*.4)*f:(1.9+u*.7)*f};
 const hurdle=dx=>{const e=document.createElement('span'),s=(.92+Math.random()*.2)*z,h={w:47*s,h:43.6*s,x:W+10+dx,e};e.className='hur';e.style.cssText=`width:${h.w}px;height:${h.h}px`;e.innerHTML='<svg width="100%" height="100%" viewBox="242.4 -1 47 43.6"><use href="#fence"/></svg>';sc.append(e);hs.push(h)};
 const step=d=>{t+=d;const v=pace()*z,g=2050*z;off+=v*d;
  want=Math.max(0,want-d);if(want&&y<=0){vy=690*z;want=0;y=.01}
  if(y>0){vy-=g*d;y+=vy*d;if(y<=0){y=0;vy=0}}
  next-=d;
- if(next<=0){const two=n>=10&&!pair&&Math.random()<.25;hurdle(0);if(two)hurdle((48+Math.random()*12)*z);pair=two;next=gap()}
+ if(next<=0){const two=n>=27&&!pair&&Math.random()<.25;hurdle(0);if(two)hurdle((48+Math.random()*12)*z);pair=two;next=gap()}
  const a=x0+hw*.34,b=x0+hw*.7;
  for(const h of hs){h.x-=v*d;if(!h.ok&&h.x+h.w*.8<a){h.ok=1;put(n,1);n++;if(n>best){best=n;set('top',n)}cnt();if(n===27){$('msg').textContent='새해 복 많이 받으세요\nヾ(*´∀｀*)ﾉ';setTimeout(()=>{if(st==='run')$('msg').textContent=''},2600)}}
   else if(!h.ok&&h.x+h.w*.2<b&&h.x+h.w*.8>a&&y<h.h*.5)end();if(st!=='run')break}
