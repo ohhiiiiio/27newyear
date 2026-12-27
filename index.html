@@ -115,7 +115,7 @@ const cnt=()=>{$('cnt').textContent=`양 ${n}마리`;$('best').textContent=best?
 const draw=()=>{const air=y>0,b=st==='run'&&!air&&!still?Math.abs(Math.sin(t*11))*4*z:0,r=air?Math.max(-14,Math.min(12,-vy/(z*32))):st==='run'&&!still?Math.sin(t*11)*2.5:0;
  hero.style.transform=`translate(${x0}px,${G-hh-y-b+3*z}px) rotate(${r}deg)`;$('gr').style.transform=`translateX(${-(off%640)}px)`;
  for(const h of hs)h.e.style.transform=`translate(${h.x}px,${G-h.h+4*z}px)`};
-const begin=()=>{hs.forEach(h=>h.e.remove());hs=[];n=0;y=vy=t=0;next=.9;st='run';over=0;$('msg').textContent='';sc.classList.add('on');$('pen').querySelectorAll('span').forEach(e=>e.remove());cnt()};
+const begin=()=>{hs.forEach(h=>h.e.remove());hs=[];n=0;y=vy=t=0;next=.9;made=0;kind=1;pair=false;st='run';over=0;$('msg').textContent='';sc.classList.add('on');$('pen').querySelectorAll('span').forEach(e=>e.remove());cnt()};
 const again='누르면 다시 시작해요.',sheet=$('sheet');
 const shut=m=>{sheet.hidden=true;sheet.innerHTML='';st='hit';over=0;$('msg').textContent=m};
 const end=()=>{st='hit';over=performance.now();sc.classList.remove('on'); if(n>saved){st='ask';$('msg').textContent='';setTimeout(ask,450)}else $('msg').textContent=(n?`${n}마리에서 걸렸어요.`:'걸렸어요.')+'\n'+again};
@@ -133,11 +133,15 @@ const pull=async()=>{try{rows=await api('score_list',{p_who:who});const me=rows.
 const hop=()=>{if(st==='run'){want=.13}else if(st!=='ask'&&performance.now()-over>550)begin()};
 /* 310에서 시작해 점점 빨라짐 */
 const pace=()=>310+400*(1-Math.exp(-n/55));
+/* 울타리 간격: 바짝 / 보통 / 한참 중에서 고르고, 같은 종류가 연달아 나오지 않게. 처음 몇 개는 여유 있게 */
+let made=0,kind=1,pair=false;
+const gap=()=>{const u=Math.random();if(++made<4)return 1.15+u*.5;const q=[0,1,2].filter(k=>k!==kind);kind=q[Math.random()*2|0];const f=.8+.2*Math.exp(-n/40);return kind===0?.78+u*.14:kind===1?(1.1+u*.4)*f:(1.9+u*.7)*f};
+const hurdle=dx=>{const e=document.createElement('span'),s=(.92+Math.random()*.2)*z,h={w:47*s,h:43.6*s,x:W+10+dx,e};e.className='hur';e.style.cssText=`width:${h.w}px;height:${h.h}px`;e.innerHTML='<svg width="100%" height="100%" viewBox="242.4 -1 47 43.6"><use href="#fence"/></svg>';sc.append(e);hs.push(h)};
 const step=d=>{t+=d;const v=pace()*z,g=2050*z;off+=v*d;
  want=Math.max(0,want-d);if(want&&y<=0){vy=690*z;want=0;y=.01}
  if(y>0){vy-=g*d;y+=vy*d;if(y<=0){y=0;vy=0}}
  next-=d;
- if(next<=0){const e=document.createElement('span'),s=(.92+Math.random()*.2)*z,h={w:47*s,h:43.6*s,x:W+10,e};e.className='hur';e.style.cssText=`width:${h.w}px;height:${h.h}px`;e.innerHTML='<svg width="100%" height="100%" viewBox="242.4 -1 47 43.6"><use href="#fence"/></svg>';sc.append(e);hs.push(h);next=.84+.2*Math.exp(-n/40)+Math.random()*.7}
+ if(next<=0){const two=n>=10&&!pair&&Math.random()<.25;hurdle(0);if(two)hurdle((48+Math.random()*12)*z);pair=two;next=gap()}
  const a=x0+hw*.34,b=x0+hw*.7;
  for(const h of hs){h.x-=v*d;if(!h.ok&&h.x+h.w*.8<a){h.ok=1;put(n,1);n++;if(n>best){best=n;set('top',n)}cnt();if(n===27){$('msg').textContent='새해 복 많이 받으세요\nヾ(*´∀｀*)ﾉ';setTimeout(()=>{if(st==='run')$('msg').textContent=''},2600)}}
   else if(!h.ok&&h.x+h.w*.2<b&&h.x+h.w*.8>a&&y<h.h*.5)end();if(st!=='run')break}
